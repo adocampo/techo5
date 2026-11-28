@@ -55,6 +55,7 @@ func videoSection(w http.ResponseWriter, token string) {
 		fmt.Fprintf(w, `</ul><p><label><input type="checkbox" name="forget" value="yes" style="width:auto"> Forget the %d %s
 		 allowed to send videos, so each asks again</label></p>`, n, plural(n, "address", "addresses"))
 	}
+	vaFields(w)
 	fmt.Fprint(w, `<p><button type="submit">Save</button></p></form>`)
 	sectionClose(w)
 }
@@ -70,10 +71,16 @@ func videoSummary(c config.Video, installed bool) []string {
 	case c.DLNA:
 		return []string{"On", "DLNA video on"}
 	}
+	if config.Get().VideoPick.On {
+		return []string{"On", "Video Assistant picker on"}
+	}
 	return []string{"On"}
 }
 
 func saveVideo(r *http.Request) string {
+	if problem := saveVideoPick(r); problem != "" {
+		return problem
+	}
 	on := func(name string) bool { return r.PostFormValue(name) == "yes" }
 	if on("on") != config.Get().Video.On {
 		video.SetOn(on("on"))
