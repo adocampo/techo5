@@ -25,7 +25,7 @@ func vaFields(w http.ResponseWriter) {
 	  Show video searches on this screen to be tapped</label></p>
 	 <label for="va_url">Server address</label>
 	 <input id="va_url" name="va_url" type="url" inputmode="url" value="`+html.EscapeString(c.URL)+`"
-	  placeholder="http://192.168.1.10:8099" autocomplete="off">`)
+	  placeholder="http://va.local:8099" autocomplete="off">`)
 	fmt.Fprint(w, secretField("vatoken", "API token", "va_token", c.Token != "", "va_notoken"))
 	fmt.Fprint(w, `<label for="va_player">Player number on the server</label>
 	 <input id="va_player" name="va_player" type="number" min="1" step="1" style="width:7em"

@@ -8,7 +8,7 @@ type VideoPick struct {
 	// On lets the show_pick action put the list on this screen at all. Off, the action is refused.
 	On bool `json:"on,omitempty"`
 
-	// URL is the server's own address, as typed: http://192.168.1.10:8099. Searches, posters and plays
+	// URL is the server's own address, as typed: http://va.local:8099. Searches, posters and plays
 	// all go there; nothing else on the network is asked.
 	URL string `json:"url,omitempty"`
 
